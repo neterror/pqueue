@@ -1,14 +1,15 @@
 cmake_minimum_required(VERSION 3.15)
-project(pqueue VERSION 0.0.1)
+project(pqueue VERSION 1.0.0)
+configure_file(version.h.in version.h @ONLY)
+message(STATUS "Project version: ${PROJECT_VERSION}")
+
 set(CMAKE_COLOR_MAKEFILE OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_BUILD_TYPE Debug)
 
 enable_testing()
 
-
 find_package(Qt6 REQUIRED COMPONENTS Core)
-
 qt_standard_project_setup()
 
 

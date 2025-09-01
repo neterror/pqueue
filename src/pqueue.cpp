@@ -7,7 +7,13 @@
 PQueue::PQueue(const QString& fileName, qint32 upperBound, qint32 timeToSave) {
     mDiskQueue = std::make_unique<DiskQueue>(fileName, upperBound);
     mRamQueue = std::make_unique<RamQueue>(timeToSave);
-    connect(mRamQueue.get(), &RamQueue::timeout, this, &PQueue::onSaveRequests);
+
+    if ((upperBound > 0) && (timeToSave > 0)) {
+        qDebug() << "Persistent queue stores to" << fileName <<  "at" << timeToSave << "ms. Queue upper limit" << upperBound;
+        connect(mRamQueue.get(), &RamQueue::timeout, this, &PQueue::onSaveRequests);
+    } else {
+        qDebug() << "Queue persistency disabled. Working in RAM only";
+    }
 }
 
 PQueue::~PQueue() = default;
